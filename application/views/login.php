@@ -6,125 +6,49 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title><?= $title ?></title>
-    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400&display=swap" rel="stylesheet">
-
-    <!-- SweetAlert2 -->
-    <link rel="stylesheet" href="<?= base_url('vendor/template') ?>/plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css">
-
-    <link rel="stylesheet" href="<?= base_url('vendor/template') ?>/login/fonts/icomoon/style.css">
-
-    <link rel="stylesheet" href="<?= base_url('vendor/template') ?>/login/css/owl.carousel.min.css">
-
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="<?= base_url('vendor/template') ?>/login/css/bootstrap.min.css">
-
-    <!-- Style -->
-    <link rel="stylesheet" href="<?= base_url('vendor/template') ?>/login/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.8/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="<?= base_url('assets/css/pcms-futuristic.css') ?>">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.8/dist/sweetalert2.all.min.js"></script>
 </head>
-<style>
-    body {
-        background: #456;
-        font-family: 'Open Sans', sans-serif;
-    }
 
-    .login {
-        width: 400px;
-        margin: 16px auto;
-        font-size: 16px;
-    }
+<body class="pcms-login-page">
+    <main class="login-shell">
+        <section class="login-intro">
+            <div class="login-brand">PCMS <span> / OPERATIONS</span></div>
+            <div class="login-intro-copy">
+                <div class="login-eyebrow">Production control system</div>
+                <h1>Material flow.<br><span>In control.</span></h1>
+                <p>Manage material requests, approvals, and operational history from one connected workspace.</p>
+            </div>
+            <ul class="login-feature-list" aria-label="System capabilities">
+                <li>Request tracking</li>
+                <li>Approval workflow</li>
+                <li>Live history</li>
+            </ul>
+        </section>
 
-    /* Reset top and bottom margins from certain elements */
-    .login-header,
-    .login p {
-        margin-top: 0;
-        margin-bottom: 0;
-    }
-
-    .login-header {
-        background: #28d;
-        padding: 20px;
-        font-size: 1.4em;
-        font-weight: normal;
-        text-align: center;
-        text-transform: uppercase;
-        color: #fff;
-    }
-
-    .login-container {
-        background: #ebebeb;
-        padding: 12px;
-    }
-
-    /* Every row inside .login-container is defined with p tags */
-    .login p {
-        padding: 12px;
-    }
-
-    .login input {
-        box-sizing: border-box;
-        display: block;
-        width: 100%;
-        border-width: 1px;
-        border-style: solid;
-        padding: 16px;
-        outline: 0;
-        font-family: inherit;
-        font-size: 0.95em;
-    }
-
-    .login input[type="email"],
-    .login input[type="password"] {
-        background: #fff;
-        border-color: #bbb;
-        color: #555;
-    }
-
-    /* Text fields' focus effect */
-    .login input[type="email"]:focus,
-    .login input[type="password"]:focus {
-        border-color: #888;
-    }
-
-    .login input[type="submit"] {
-        background: #28d;
-        border-color: transparent;
-        color: #fff;
-        cursor: pointer;
-    }
-
-    .login input[type="submit"]:hover {
-        background: #17c;
-    }
-
-    /* Buttons' focus effect */
-    .login input[type="submit"]:focus {
-        border-color: #05a;
-    }
-</style>
-
-<body>
-    <div class="login">
-        <h2 class="login-header">Form Login</h2>
-        <form action="<?php echo base_url('index.php/Auth/proses_login') ?>" method="POST" class="login-container">
-            <p>
-                <input type="text" id="username" value="<?= set_value('username') ?>" name="username" placeholder="Username">
-            </p>
-            <p>
-                <input type="password" id="password" value="<?= set_value('password') ?>" name="password" placeholder="Password">
-            </p>
-            <p>
-                <input type="submit" value="Log in">
-            </p>
-        </form>
-    </div>
+        <section class="login-panel">
+            <div class="login-panel-heading">
+                <p class="login-label">Secure access</p>
+                <h2>Welcome back</h2>
+                <p>Sign in to continue to your workspace.</p>
+            </div>
+            <form action="<?php echo base_url('index.php/Auth/proses_login') ?>" method="POST" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" value="<?= set_value('username') ?>" name="username" placeholder="Enter your username" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="login-submit">Log in <span aria-hidden="true">&rarr;</span></button>
+            </form>
+            <p class="login-footnote">PCMS · Production &amp; Material Control System</p>
+        </section>
+    </main>
 </body>
-<script src="<?= base_url('vendor/template') ?>/login/js/jquery-3.3.1.min.js"></script>
-<script src="<?= base_url('vendor/template') ?>/login/js/popper.min.js"></script>
-<script src="<?= base_url('vendor/template') ?>/login/js/bootstrap.min.js"></script>
-<script src="<?= base_url('vendor/template') ?>/login/js/main.js"></script>
-<!-- SweetAlert2 -->
-<script src="<?= base_url('vendor/template') ?>/plugins/sweetalert2/sweetalert2.min.js"></script>
-
 <script>
     <?php $pesan = $this->session->flashdata('pesan') ?>
     $(function() {

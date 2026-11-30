@@ -7,7 +7,7 @@
                     <div class="form-group">
                         <label for="">Start Time</label>
                         <div class="input-group">
-                            <input type="text" class="form-control datepicker" name="start_time" id="start_time" autocomplete="off" required>
+                            <input type="date" class="form-control" name="start_time" id="start_time" required>
                         </div>
                     </div>
                 </div>
@@ -15,7 +15,7 @@
                     <div class="form-group">
                         <label for="">End Time</label>
                         <div class="input-group">
-                            <input type="text" class="form-control datepicker mr-1" name="end_time" id="end_time" autocomplete="off" required>
+                            <input type="date" class="form-control mr-1" name="end_time" id="end_time" required>
                             <button type="button" class="btn btn-danger" id="btn_search"><i class="fa fa-search" aria-hidden="true"></i>
                             </button>
                         </div>
